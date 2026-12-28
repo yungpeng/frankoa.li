@@ -24,7 +24,8 @@ Every push to `main` deploys.
    ```
 3. Commit to `main`.
 
-Posts live in full here and on Substack. The "Import from Substack" action copies over anything missing.
+Posts live in full here and on Substack. `npm run import:substack` copies over anything missing, word for word, with images.
+Run it on Franko's own computer. Substack returns 403 to GitHub's servers.
 
 ## Rules
 - Franko writes all copy. Never write or edit it for him. Use `[PLACEHOLDER]`.
