@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, SOCIALS } from '../site';
+---
+<Base>
+  <h1>{SITE_NAME}</h1>
+  <p>[PLACEHOLDER]</p>
+  <nav aria-label="Elsewhere">
+    {SOCIALS.map((s) => <a href={s.url} rel="me">{s.label}</a>)}
+  </nav>
+</Base>

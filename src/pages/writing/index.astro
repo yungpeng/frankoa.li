@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SUBSTACK, link } from '../../site';
+const posts = (await getCollection('writing')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Writing">
+  <h1>Writing</h1>
+  <p><a href={`${SUBSTACK}/subscribe`}>Subscribe</a> <a href={link('rss.xml')}>RSS</a></p>
+  <ul>
+    {posts.map((p) => (
+      <li>
+        <a href={link(`writing/${p.id}/`)}>{p.data.title}</a>{' '}
+        <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>
+      </li>
+    ))}
+  </ul>
+</Base>
