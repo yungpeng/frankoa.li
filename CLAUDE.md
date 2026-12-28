@@ -3,6 +3,12 @@
 Franko Ali's personal website. Astro, static, hosted on GitHub Pages.
 Every push to `main` deploys.
 
+## Not launched yet
+frankoa.li shows a blank page until Franko says to launch. Never launch without his say-so.
+- Preview: `npm install`, then `npm run dev`.
+- Launch: set `LAUNCHED` to `"true"` in `.github/workflows/deploy.yml` and push.
+- The repo is public, so its contents can be read even before launch.
+
 ## Structure
 - `src/pages/index.astro`: home
 - `src/pages/about.md`, `src/pages/now.md`: plain Markdown pages

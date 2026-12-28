@@ -5,6 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Until Franko says to launch, frankoa.li shows a blank page.
+# Set to "true" to launch.
+env:
+  LAUNCHED: "false"
+
 permissions:
   contents: read
   pages: write
@@ -25,6 +30,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Swap in a blank page until launch
+        if: env.LAUNCHED != 'true'
+        run: |
+          rm -rf dist && mkdir dist
+          echo '<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>frankoa.li</title></head><body></body></html>' > dist/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
